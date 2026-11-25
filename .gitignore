@@ -4,7 +4,7 @@
 *.d
 
 # Executables
-/game
+/termtris
 
 # bs
 .vscode/
