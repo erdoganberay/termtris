@@ -74,12 +74,6 @@
 #define ALT_SCREEN_ON       CSI "?1049h"
 #define ALT_SCREEN_OFF      CSI "?1049l"
 
-typedef struct {
-    unsigned short rows;
-    unsigned short cols;
-} TermSize;
-
-int term_get_size(TermSize *size);
 
 int  term_init(void);
 void term_reset(void);
@@ -87,6 +81,9 @@ void term_clear(void);
 
 void term_cursor_hide(void);
 void term_cursor_show(void);
+
+int term_get_size(unsigned short *row,
+                  unsigned short *col);
 
 
 #endif /* TERM_H */
