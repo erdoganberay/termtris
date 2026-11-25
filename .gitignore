@@ -1,1 +1,13 @@
-game
+# Build artifacts
+/build/
+*.o
+*.d
+
+# Executables
+/game
+
+# bs
+.vscode/
+.idea/
+.DS_Store
+
