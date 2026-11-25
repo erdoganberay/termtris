@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -Wpedantic -g -std=c11 -MMD -MP
 CPPFLAGS = -Iinclude
 
-TARGET = game
+TARGET = termtris
 
 SRC = $(wildcard src/*.c)
 OBJ = $(patsubst src/%.c, build/%.o, $(SRC))
