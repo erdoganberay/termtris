@@ -9,8 +9,30 @@
 static struct termios old_termios, new_termios;
 static struct winsize w;
 
-void term_reset(void);
-void term_clear(void);
+
+
+int term_get_size(unsigned short *row, unsigned short *col){
+    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) == -1) {
+    perror("ioctl");
+    return -1;
+    }
+
+    *row = w.ws_row;
+    *col = w.ws_col;
+
+    return 0;
+}
+
+
+
+void term_reset(void){
+    write(STDOUT_FILENO, RESET, sizeof(RESET) - 1);
+    write(STDOUT_FILENO, CURSOR_SHOW, sizeof(CURSOR_SHOW) - 1);
+    write(STDOUT_FILENO, ALT_SCREEN_OFF, sizeof(ALT_SCREEN_OFF) - 1);
+    if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &old_termios) == -1 ){
+        perror("tcsetattr");
+    }
+}
 
 int  term_init(void){
     if (tcgetattr(STDIN_FILENO, &old_termios) == -1){
@@ -33,17 +55,21 @@ int  term_init(void){
     write(STDOUT_FILENO, CURSOR_HOME, sizeof(CURSOR_HOME) - 1);
 
     atexit(term_reset);
-
     return 0;
-
 }
 
 
-void term_cursor_hide(void);
-void term_cursor_show(void);
+void term_cursor_hide(void){
+    write(STDOUT_FILENO, CURSOR_HIDE, sizeof(CURSOR_HIDE) -1);
+}
+void term_cursor_show(void){
+    write(STDOUT_FILENO, CURSOR_SHOW, sizeof(CURSOR_SHOW) -1);
 
-int term_get_size(unsigned short *row,
-                  unsigned short *col);
+}
+
+void term_clear(void){
+    write(STDOUT_FILENO, CLEAR_SCREEN, sizeof(CLEAR_SCREEN) - 1);
+}
 
 
 
