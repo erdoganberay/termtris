@@ -58,6 +58,19 @@ int  term_init(void){
     return 0;
 }
 
+int term_move_cursor(unsigned int row , unsigned int col){
+    char buf[64];
+    int n;
+
+    n = snprintf(buf,sizeof(buf),CSI "%u;%uH", row,col);
+
+    if (n<0)
+        return -1;
+
+    write(STDOUT_FILENO, buf, n);
+    return 0;
+}
+
 
 void term_cursor_hide(void){
     write(STDOUT_FILENO, CURSOR_HIDE, sizeof(CURSOR_HIDE) -1);
@@ -66,6 +79,7 @@ void term_cursor_show(void){
     write(STDOUT_FILENO, CURSOR_SHOW, sizeof(CURSOR_SHOW) -1);
 
 }
+
 
 void term_clear(void){
     write(STDOUT_FILENO, CLEAR_SCREEN, sizeof(CLEAR_SCREEN) - 1);

@@ -7,6 +7,9 @@ TODO:
 cursor movement
 screen updates
 windows
-pads
+    - horizontal layout
+    - vertical layout
+    - window buffer (x,y coordinates)
+    - border
 colors
 keyboard input

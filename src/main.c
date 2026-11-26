@@ -11,7 +11,8 @@ int main(){
     term_init();
     
     term_get_size(&row, &col);
-    printf("row: %d col: %d", row,col);
+
+    term_move_cursor(row,col);
     fflush(stdout);
     
 

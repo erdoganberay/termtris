@@ -81,6 +81,8 @@ void term_clear(void);
 
 void term_cursor_hide(void);
 void term_cursor_show(void);
+int term_move_cursor(unsigned int row , unsigned int col);
+
 
 int term_get_size(unsigned short *row,
                   unsigned short *col);
