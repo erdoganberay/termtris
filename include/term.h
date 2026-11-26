@@ -62,6 +62,7 @@
 #define CURSOR_RESTORE      ESC "8"
 #define CURSOR_HIDE         CSI "?25l"
 #define CURSOR_SHOW         CSI "?25h"
+#define CURSOR_STATUS       CSI "6n"
 
 /* Screen clearing */
 #define CLEAR_SCREEN        CSI "2J"
@@ -82,6 +83,7 @@ void term_clear(void);
 void term_cursor_hide(void);
 void term_cursor_show(void);
 int term_move_cursor(unsigned int row , unsigned int col);
+int term_get_cursor_pos(unsigned int *row, unsigned int *col);
 
 
 int term_get_size(unsigned short *row,

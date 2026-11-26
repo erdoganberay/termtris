@@ -71,6 +71,15 @@ int term_move_cursor(unsigned int row , unsigned int col){
     return 0;
 }
 
+int term_get_cursor_pos(unsigned int *row, unsigned int *col){
+    write(STDOUT_FILENO, CURSOR_STATUS, sizeof(CURSOR_STATUS));
+    // TODO: read function
+
+
+
+
+}
+
 
 void term_cursor_hide(void){
     write(STDOUT_FILENO, CURSOR_HIDE, sizeof(CURSOR_HIDE) -1);
