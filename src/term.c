@@ -94,7 +94,18 @@ void term_clear(void){
     write(STDOUT_FILENO, CLEAR_SCREEN, sizeof(CLEAR_SCREEN) - 1);
 }
 
+int term_read_input(char *buf, size_t size) {
+	int n = read(STDIN_FILENO, buf, size);
+    return n;
+}
 
+int term_parse_input(char *buf){
+
+
+
+
+
+}
 
 
 
