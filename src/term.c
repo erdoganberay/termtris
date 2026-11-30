@@ -10,7 +10,6 @@ static struct termios old_termios, new_termios;
 static struct winsize w;
 
 
-
 int term_get_size(unsigned short *row, unsigned short *col){
     if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) == -1) {
     perror("ioctl");
@@ -75,9 +74,6 @@ int term_get_cursor_pos(unsigned int *row, unsigned int *col){
     write(STDOUT_FILENO, CURSOR_STATUS, sizeof(CURSOR_STATUS));
     // TODO: read function
 
-
-
-
 }
 
 
@@ -94,17 +90,13 @@ void term_clear(void){
     write(STDOUT_FILENO, CLEAR_SCREEN, sizeof(CLEAR_SCREEN) - 1);
 }
 
-int term_read_input(char *buf, size_t size) {
-	int n = read(STDIN_FILENO, buf, size);
+int term_read_input(int fd, char *buf, size_t size) {
+	int n = read(fd, buf, size);
     return n;
 }
 
-int term_parse_input(char *buf){
-
-
-
-
-
+enum Key term_parse_input(char *buf){
+    //TODO
 }
 
 

@@ -1,6 +1,8 @@
 #ifndef TERM_H
 #define TERM_H
 
+#include <stddef.h>
+
 /* Escape and [ characters*/
 #define ESC "\x1b"
 #define CSI ESC "["
@@ -76,6 +78,17 @@
 #define ALT_SCREEN_OFF      CSI "?1049l"
 
 
+enum Key {
+    KEY_LEFT,
+    KEY_RIGHT,
+    KEY_UP,
+    KEY_DOWN,
+    KEY_ENTER,
+    KEY_Q,
+    KEY_UNKNOWN,
+};
+
+
 int  term_init(void);
 void term_reset(void);
 void term_clear(void);
@@ -85,9 +98,10 @@ void term_cursor_show(void);
 int term_move_cursor(unsigned int row , unsigned int col);
 int term_get_cursor_pos(unsigned int *row, unsigned int *col);
 
+enum Key term_parse_input(char *buf);
+int term_read_input(int fd,char *buf, size_t size);
 
 int term_get_size(unsigned short *row,
                   unsigned short *col);
-
 
 #endif /* TERM_H */
