@@ -70,12 +70,6 @@ int term_move_cursor(unsigned int row , unsigned int col){
     return 0;
 }
 
-int term_get_cursor_pos(unsigned int *row, unsigned int *col){
-    write(STDOUT_FILENO, CURSOR_STATUS, sizeof(CURSOR_STATUS));
-    // TODO: read function
-
-}
-
 
 void term_cursor_hide(void){
     write(STDOUT_FILENO, CURSOR_HIDE, sizeof(CURSOR_HIDE) -1);
@@ -85,23 +79,36 @@ void term_cursor_show(void){
 
 }
 
-
 void term_clear(void){
     write(STDOUT_FILENO, CLEAR_SCREEN, sizeof(CLEAR_SCREEN) - 1);
 }
 
-int term_read_input(int fd, char *buf, size_t size) {
-	int n = read(fd, buf, size);
-    return n;
+
+enum Key term_read_key(int fd) {
+    int c;
+    int nread = read(fd, &c, 1);
+
+    if (nread == 0) return KEY_UNKNOWN;
+    if (nread == -1) return KEY_ERROR;
+
+
+    if (c == '\x1b' /*escape*/) {
+    char seq[3];
+    if (read(fd, &seq[0], 1) != 1) return KEY_ESCAPE;
+    if (read(fd, &seq[1], 1) != 1) return KEY_ESCAPE;
+    if (seq[0] == '[') {
+      switch (seq[1]) {
+        case 'A': return KEY_UP;
+        case 'B': return KEY_DOWN;
+        case 'C': return KEY_RIGHT;
+        case 'D': return KEY_LEFT;
+      }
+    }
+    return KEY_ESCAPE;
+    }
+    if (c == 'q') return KEY_Q;
+    if (c == '\n')  return KEY_ENTER;
+    else return KEY_UNKNOWN;
 }
-
-enum Key term_parse_input(char *buf){
-    //TODO
-}
-
-
-
-
-
 
 
